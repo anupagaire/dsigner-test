@@ -22,6 +22,7 @@ const DEFAULT_INPUT_TYPE = 0;
 export default function App() {
   // const [showWidget, setShowWidget] = useState(false);
   const [activeSigner, setActiveSigner] = useState(null);
+  
   return (
     <div>
       {/* ── Before clicking — show button only ── */}
