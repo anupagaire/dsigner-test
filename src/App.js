@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { DsignerWidget } from 'dsigner-library';
+import { useRef } from 'react';
+// import CoordinateApp from "./components/coordinateonly.tsx";
+import { DsignerWidget, CoordinatePicker } from 'dsigner-library';
 
 const PDF_CONFIG = {
   0: {
@@ -22,7 +24,12 @@ const DEFAULT_INPUT_TYPE = 0;
 export default function App() {
   // const [showWidget, setShowWidget] = useState(false);
   const [activeSigner, setActiveSigner] = useState(null);
-  
+    const widgetRef = useRef();
+
+  const [showPicker, setShowPicker]     = useState(false);
+  const [coordinates, setCoordinates]   = useState('');
+
+
   return (
     <div>
       {/* ── Before clicking — show button only ── */}
@@ -41,7 +48,19 @@ export default function App() {
             style={{ padding: '14px 32px', borderRadius: 10, border: '2px solid #1a1a1a', background: '#fff', color: '#1a1a1a', fontSize: 16, fontWeight: 500, cursor: 'pointer', width: 260 }}>
             📄 Sign using eMsigner
           </button>
+
+
+          <button onClick={() => setShowPicker(true)}
+            style={{ padding: '14px 32px', borderRadius: 10, border: '2px solid #2563eb', background: '#fff', color: '#2563eb', fontSize: 16, fontWeight: 500, cursor: 'pointer', width: 260 }}>
+            📐 Pick Coordinates
+          </button>
+           {coordinates && (
+            <div style={{ marginTop: 8, padding: '10px 16px', background: '#f0fff4', borderRadius: 8, fontFamily: 'monospace', fontSize: 14, color: '#1a7a3a' }}>
+              ✓ Coordinates: {coordinates}
+            </div>
+          )}
         </div>
+      
       )}
       {activeSigner && (
         <DsignerWidget
@@ -54,8 +73,26 @@ export default function App() {
           defaultOutputPath={PDF_CONFIG[DEFAULT_INPUT_TYPE].outputPath}
           pdfConfigs={PDF_CONFIG}
           hideOutput={true}
+          hideSidebar={true}
+        />
+        
+      )}
+      {showPicker && (
+        <CoordinatePicker
+          pdfSource="https://s28.q4cdn.com/392171258/files/doc_downloads/test.pdf"
+          onSelect={(coords) => {
+            setCoordinates(coords);
+            setShowPicker(false);
+          }}
+          onClose={() => setShowPicker(false)}
         />
       )}
+      <button onClick={() => widgetRef.current.signPdf()}>
+        My Custom Sign Button
+      </button>
+      {/* <CoordinateApp/> */}
     </div>
+
+  
   );
 }
