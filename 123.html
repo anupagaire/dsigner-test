@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <div id="widget-root" style="height: 700px;"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/dsigner-library@latest/dist/dsigner-widget.umd.js"></script>
+  <script>
+    DsignerWidgets.mount('#widget-root', {
+      defaultSigner: 'dsigner',
+      height: '700px',
+      onSigned: (result) => console.log(result),
+    });
+  </script>
+</body>
+</html>

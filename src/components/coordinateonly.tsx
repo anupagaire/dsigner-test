@@ -8,7 +8,7 @@ export default function CoordinateApp() {
   return (
     <div>
       <button onClick={() => setShowPicker(true)}>
-        📐 Pick Coordinates
+         Pick Coordinates
       </button>
 
       {showPicker && (
@@ -23,8 +23,6 @@ export default function CoordinateApp() {
       )}
 
       <p>Selected coordinates: {coords}</p>
-
-      {/* Full widget bhi same tarikale use garna sakincha */}
       <DsignerWidget
         defaultSigner="dsigner"
         defaultInputType={1}
